@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Nava Fashions : Supplier Management </title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="resources/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/fontawesome/css/all.css">
+
+    <style>
+
+        .printmodal-dialog{
+
+            max-width: 1000px;
+        }
+        .modal-dialog{
+
+            max-width: 1300px;
+        }
+
+
+
+
+        .tooltip-inner {
+            background-color: rgb(0, 0, 0);
+        }
+
+
+    </style>
+
+
+    <script defer src="resources/fontawesome/js/solid.js"></script>
+    <script defer src="resources/fontawesome/js/fontawesome.js"></script>
+
+
+    <script src="resources/jquery/jquery-3.4.1.min.js"></script>
+    <script src="resources/jquery/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script src="resources/jquery/popper.min.js"></script>
+    <script src="resources/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script src="resources/script/common.bitproject.js"></script>
+    <script src="resources/script/innertablefunctions.js"></script>
+    <script src="resources/script/mainWindow.js"></script>
+    <script src="supplier.js"></script>
+
+
+    <link rel="stylesheet" href="resources/style/home.css">
+    <link rel="stylesheet" href="resources/style/common.css">
+    <link rel="stylesheet" href="resources/style/style3.css">
+    <script src="resources/script/sweetalert.min.js"></script>
+
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- Sidebar  -->
+    <nav id="sidebar">
+        <div id="dismiss">
+            <i class="fas fa-arrow-left"></i>
+        </div>
+
+        <div class="sidebar-header text-center">
+            <h3>Nava Fashions </h3>
+        </div>
+
+        <ul class="list-unstyled components">
+
+            <li>
+                <a href="http://localhost:8080/mainwindow">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="#pageSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-briefcase"></i>
+                    Administration
+                </a>
+                <ul class="collapse list-unstyled" id="pageSubmenu">
+                    <li class="EMPLOYEE">
+                        <a href="http://localhost:8080/employee">Employee</a>
+                    </li>
+                    <li class="USER">
+                        <a href="http://localhost:8080/user">User</a>
+                    </li>
+                    <li class="PRIVILAGE">
+                        <a href="http://localhost:8080/privilage">privilage</a>
+                    </li>
+
+                </ul>
+            </li>
+            <li>
+                <a href="#productSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-briefcase"></i>
+                    Inventory Management
+                </a>
+                <ul class="collapse list-unstyled" id="productSubmenu">
+                    <li class="ITEM">
+                        <a href="http://localhost:8080/item">Item</a>
+                    </li>
+
+                    <li class="INVENTRY">
+                        <a href="http://localhost:8080/iteminventry">Item Inventory</a>
+                    </li>
+
+                </ul>
+            </li>
+
+            <li>
+                <a href="#purchaseSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-briefcase"></i>
+                    Purchase Management
+                </a>
+                <ul class="collapse list-unstyled" id="purchaseSubmenu">
+                    <li class="SUPPLIER">
+                        <a href="http://localhost:8080/supplier"> Supplier </a>
+                    </li>
+                    <li class="PURCHASEORDER">
+                        <a href="http://localhost:8080/porder"> Purchase Order </a>
+                    </li>
+                    <li class="GRN">
+                        <a href="http://localhost:8080/grn"> GRN </a>
+                    </li>
+                    <li class="SUPPLIERPAYMENT">
+                        <a href="http://localhost:8080/supplierpayment"> Supplier Payment </a>
+                    </li>
+                    <li class="SUPPLIERRETURN">
+                        <a href="http://localhost:8080/supplierreturn"> Supplier Return </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Dropdown -->
+            <li>
+                <a href="#salesSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-briefcase"></i>
+                    Sales Management
+                </a>
+                <ul class="collapse list-unstyled" id="salesSubmenu">
+                    <li class="CUSTOMER">
+                        <a href="http://localhost:8080/customer"> Customer </a>
+                    </li>
+                    <li class="CUSTOMERORDER">
+                        <a href="http://localhost:8080/corder"> Customer Order </a>
+                    </li>
+                    <li class="CUSTOMERINVOICE">
+                        <a href="http://localhost:8080/customerinvoice"> CUSTOMERINVOICE </a>
+                    </li>
+                    <li class="POINT">
+                        <a href="http://localhost:8080/loyaltypoint"> Point </a>
+                    </li>
+
+                </ul>
+            </li>
+
+            <li>
+                <a href="#reportSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-briefcase"></i>
+                    Report
+                </a>
+                <ul class="collapse list-unstyled" id="reportSubmenu">
+                    <li>
+                        <a href="http://localhost:8080/lowinventory"> Low Inventory </a>
+                    </li>
+                    <li>
+                        <a href="http://localhost:8080/expensesreport"> Expenses  </a>
+                    </li>
+                    <li>
+                        <a href="http://localhost:8080/incomereport"> Income </a>
+                    </li>
+                    <li>
+                        <a href="http://localhost:8080/reportsupplierarreas"> Supplier Arreaa amount </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+
+
+    </nav>
+
+    <!-- Page Content  -->
+    <div id="content">
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark ">
+
+            <div class="container-fluid">
+                <div class="float-left">
+                    <button type="button" id="sidebarCollapse" class="btn btn-outline-warning">
+                        <i class="fas fa-align-left"></i>
+                        <span></span>
+                    </button>
+
+                    <button type="button" class="btn btn-outline-warning ml-3 rounded-circle">
+                        <a href="http://localhost:8080/mainwindow"> <i class="fa fa-home"></i></a>
+                        <span></span>
+                    </button>
+
+                    <button type="button" class="btn btn-outline-warning rounded-circle ml-3 p-0" data-toggle="dropdown">
+                        <a class="nav-link justify-content-center" data-toggle="dropdown" href="#"><i
+                                class="fa fa-th"></i> </a>
+                        <div class="dropdown-menu" style="margin-left: 10px">
+
+                            <ul class="navbar-nav"
+                                style="margin: -10px -10px -10px -10px; background-image: linear-gradient(-90deg,#d38312,#a83279);">
+                                <li class="nav-item navitem EMPLOYEE">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/employee')">
+                                        <div id="employeecart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">Empolyee</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem USER">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/user')">
+                                        <div id="usercart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">User</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem PRIVILAGE">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/privilage')">
+                                        <div id="privilagecart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">Privilage</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem SUPPLIER">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/supplier')">
+                                        <div id="suppliercart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">Supplier</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem QUOTATIONREQUEST">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/quotationrequest')">
+                                        <div id=qrequestcart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">Q Request</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem ITEM">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/item')">
+                                        <div id="itemcart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">Item</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem QUOTATION">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/quotation')">
+                                        <div id="quotationcart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">Quotation</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem PORDER">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/porder')">
+                                        <div id="pordercart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">Porder</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem GRN">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/grn')">
+                                        <div id="grncart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">GRN</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem SUPPLIERPAYMENT">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/supplierpayment')">
+                                        <div id="supplierpaymentcart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">S Payment</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem ITEMINVENTORY">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/iteminventory')">
+                                        <div id="iteminventorycart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark"> Inventory</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem SUPLIERRETURN">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/supplierreturn')">
+                                        <div id="supplierreturncart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">S Return</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem CUSTOMER">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/customer')">
+                                        <div id="customercart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">Customer</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem ITEMINVENTORY">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/corder')">
+                                        <div id="customerordercart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark" size="25%">C Order</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem CUSTOMERINVOICE">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/customerinvoice')">
+                                        <div id="customerinvoicecart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">C Invoice</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="nav-item navitem LOYALPOINT">
+                                    <div class="m-2 text-center"
+                                         onclick="window.location.assign('http://localhost:8080/loyaltypoint')">
+                                        <div id="pointcart" style="width:70px; height:70px"></div>
+                                        <div class="">
+                                            <p class="font-weight-bold text-dark">Points</p>
+                                        </div>
+                                    </div>
+                                </li>
+
+                            </ul>
+
+                        </div>
+                    </button>
+
+
+                </div>
+                <div class="">
+                    <h2 class="text-white font-italic"> Nava Fashions </h2>
+                </div>
+                <div class="float-right" style="margin-top: 10px">
+                    <p class="font-weight-bold text-white"> Loged as :  <span id="spnDesignation"> </span> </p>
+                </div>
+                <form class="form-inline my-2 my-lg-0 mr-2 float-right">
+
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav ">
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" style="width: 160px" href="#"
+                                   id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+                                   aria-expanded="false">
+                                    <img id="profileImage" class="profileImage">
+                                    <p class="loggedUserNameField d-inline" id="lblLogUser">123456</p>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                    <a class="dropdown-item" href="#"><i class="far fa-sliders-v"></i> View Profile</a>
+                                    <a class="dropdown-item" href="#" data-toggle="modal"
+                                       data-target="#settingsModal"><i class="far fa-sliders-v"></i> Change Password</a>
+
+                                </div>
+                            </li>
+
+                        </ul>
+                        <ul>
+
+                            <a class="dropdown-item" href="#" onclick="btnSignoutMC()"><i
+                                    class="fas fa-sign-out-alt"></i> Sign Out</a>
+
+
+                        </ul>
+                    </div>
+
+
+                </form>
+            </div>
+
+        </nav>
+        <!-- Content -->
+        <div class="container-fluid dashbordbody p-0">
+
+            <div class="row" id="ui">
+                <div class="col-md-12">
+                    <div class="card cardstyle">
+                        <div class="card-header bg-primary text-center cardhead">
+                            <h3>Supplier Management</h3>
+                        </div>
+
+                        <div class="card-body ">
+
+                            <div class = "row">
+
+                                <div class="col-md-12 container-fluid">
+                                    <div class ="text-left">
+
+
+
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <br>
+
+
+
+                            <div class="row p-3 formcontent" id="divTable">
+                                <div class="container-fluid">
+
+                                    <input type="button" class="btn tblbtnprint font-weight-bold" value="Print Table"
+                                           id="btnPrintTable" onclick="btnPrintTableMC()"/>
+                                    <div class="float-right">
+                                        <input placeholder="Search" class="form-control" type="text"
+                                               id="txtSearchName"/>
+                                    </div>
+
+                                </div>
+
+                                <br>
+                                <br>
+
+
+                                <hr/>
+                                <div class=" bg white ml-2" id="tableParent"  >
+
+                                    <script>
+
+                                        function getNameColumn(ob) {
+                                            return ob.callingname + "(" + ob.number + ")";
+                                        }
+
+                                        var metadata = [
+                                            //{ column-name / search (true/false) / datatype (text/photo/amount) /mappingproperty}
+                                            {name: 'Regno', search: true, datatype: 'text', property: 'regno'},
+                                            {name: 'Supplier Name', search: true, datatype: 'text', property: 'suppliername'},
+                                            {name: 'Contact No', search: true, datatype: 'text', property: 'contactno'},
+                                            {name: 'Email', search: true, datatype: 'text', property: 'email'},
+                                            {name: 'Cp-name', search: true, datatype: 'text', property: 'cpname'},
+                                            {name: 'Cp-Mobile', search: true, datatype: 'text', property: 'cpmobile'},
+
+
+                                            {
+                                                name: 'Supplier Status',
+                                                search: true,
+                                                datatype: 'text',
+                                                property: 'supplierstatus_id.name'
+                                            }
+                                        ];
+                                        //table( parentid , tableid , columnnameproperty name , modifyrequired)
+                                        table("tableParent", "tblSupplier", metadata, true);
+
+                                    </script>
+
+
+                                </div>
+
+                                <div>
+                                    <div style="display: inline-block ; float: left">
+                                        <select class="form-control input" id="cmbPageSize"
+                                                style="width: 80px;">
+                                            <option selected value="10">10</option>
+                                            <option value="15">15</option>
+                                            <option value="30">30</option>
+                                            <option value="500">500</option>
+                                            <option value="1000">1000</option>
+                                        </select>
+                                        <script>
+                                            cmbPageSize.onchange = function chnagePageSize() {
+                                                activepage = 1;
+                                                btnSearchMC();
+                                            };
+                                        </script>
+                                    </div>
+                                    <div style="display: inline-block; margin-left: 10px;">
+                                        <ul id="pagination" class="pagination"></ul>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="card-footer">
+                            <div id="err">
+                                <h3>Error Log</h3>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+</div>
+<div class="modal fade bd-addForm-modal-lg" id="formModal" tabindex="-1" role="dialog" aria-labelledby="addFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header  text-center">
+                <h5 class="modal-title" id="addFormModalLabel"><b> Supplier Form </b> </h5>
+                <button type="button" class="close" onclick="btnCloseModalMC()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row p-3" style=" " id="divFrom">
+                    <div class="col-md-12">
+                        <form class="" id="supplierform" onsubmit="return false">
+
+                            <!-- Required row -->
+                            <div class="row">
+                                <div class="col-md-12 pull-right text-right">
+                                    <p class="font-weight-bold text-dark"><span
+                                            style="color:red; font-size:25px"><b>*</b></span> Required</p>
+                                </div>
+                            </div>
+                            <div class = "row">
+                                <!--Supplier Main Form-->
+
+
+
+
+                                <!-- End of Main Form-->
+
+                                <!--Supplier Catogery Form(Inner Form )-->
+                                <div class="col-md-5" >
+                                    <div class="card">
+
+                                        <div class = "innercard-header  bg-info text-center">
+                                            <h2> Supply Category</h2>
+                                        </div>
+                                        <div class = "card-body"></div>
+                                        <!-- Inner Form-->
+                                        <div class="row mt-1 mx-1" id ="innerForm">
+                                            <div class="col-md-12">
+
+                                                <div class="form-group " >
+                                                    <label for="cmbCategory" class="font-weight-bold" > Category :
+                                                        <span style="color: red"><b>*</b></span></label>
+                                                    <select id="cmbCategory" class="form-control "
+                                                            onchange="comboBoxBinder(cmbCategory,'','supplierHasCategory','category_id','oldsupplierHasCategory')"
+                                                            placeholder="Select Category " data-toggle="tooltip"
+                                                            data-placement="bottom"
+                                                    >required
+
+                                                    </select>
+                                                    <div class="invalid-feedback">
+                                                        Please choose a Cateogery.
+                                                    </div>
+                                                </div>
+
+                                                <div class = "row mt-1">
+                                                    <div class="col-md-12">
+                                                        <div class="text-right">
+                                                            <button class="btn btn-info " type="button" id="btnInnerClear"
+                                                                    onclick="btnInnerClearMC()"style="width: 25%">
+                                                                <i class="fas fa-recycle mr-2"></i> Clear
+                                                            </button>
+
+                                                            <button class="btn btn-success" style="width: 25%" type="button"
+                                                                    id="btnInnerAdd" onclick="btnInnerAddMC()">
+                                                                <i class='fas fa-plus-circle mr-2'></i>Add
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <br>
+                                                <!--Inner Table-->
+                                                <div class ="row-mt-2" id = "innertable">
+                                                    <script>
+
+                                                        var metadatainner = [
+                                                            //{ column-name / search (true/false) / datatype (text/photo/amount) /mappingproperty}
+                                                            {name: 'name', search: true, datatype: 'text', property: 'category_id.name'},
+
+                                                        ];
+                                                        tableForInnerForm("innertable","tableInnerCategory" , metadatainner ,true);
+                                                    </script>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div>
+
+                                        </div>
+
+
+
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="text-right">
+                                <button class="btn btn-info " type="button" id="btnClear" style="width: 25%">
+                                    <i class="fas fa-recycle mr-2"></i> Clear
+                                </button>
+                                <button class="btn btn-warning" type="submit" id="btnUpdate"
+                                        style="width: 25%"> <i class="fas fa-edit mr-2"></i> Update</button>
+                                <button class="btn btn-success" style="width: 25%" type="submit" id="btnAdd">
+                                    <i class='fas fa-plus-circle mr-2'></i>Add
+                                </button>
+
+                            </div>
+
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                        <!--Data View  Modal -->
+<div class="modal fade" id="dataViewModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Supplier Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table id="printformtable" class="mt-5 table table-striped table-bordered"  >
+                    <tbody>
+                    <tr>
+                        <th>Supplier Reg No :</th>
+                        <td id="tdsregno"></td>
+                        <th>Credit Limits:</th>
+                        <td id="tdcredit"></td>
+                    </tr>
+                    <tr>
+                        <th>Supplier Name :</th>
+                        <td id="tdsname"></td>
+                        <th>Arreast Amount:</th>
+                        <td id="tdarreasam"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Contact No:</th>
+                        <td id="tdcno"></td>
+                        <th>Supplier Email  :</th>
+                        <td id="tdemail"></td>
+
+                    </tr>
+
+                    <tr>
+                        <th>Supplier Address :</th>
+                        <td id="tdaddress"></td>
+                        <th>Supplier BRN :</th>
+                        <td id="tdbrn"></td>
+
+                    </tr>
+                    <tr>
+                        <th>Contact Person Name :</th>
+                        <td id="tdcpname"></td>
+                        <th>Contact Person Mobile No :</th>
+                        <td id="tdcpmobile"></td>
+                    </tr>
+
+
+                    <tr>
+                        <th>Bank Name:</th>
+                        <td id="tdbank"></td>
+                        <th>Bank Branch Name  :</th>
+                        <td id="tdbbra"></td>
+                    </tr>
+                    <tr>
+
+                    </tr>
+                    <tr>
+                        <th>Bank Account Name :</th>
+                        <td id="tdaccna"></td>
+                        <th>Bank Account No:</th>
+                        <td id="tdbaccno"></td>
+                    </tr>
+
+
+                    <tr>
+                        <th>Supplier Status :</th>
+                        <td id="tdssta"></td>
+                        <th>Added By :</th>
+                        <td id="tdadded"></td>
+                    </tr>
+                    <tr>
+                        <th> Supplier Description:</th>
+                        <td id="tdsdes"></td>
+                        <th>Added Date :</th>
+                        <td id="tddate"></td>
+                    </tr>
+                    <tr>
+                        <th colspan="4">Supplier Ctegory Details</th>
+                    </tr>
+                    <tr>
+                        <td colspan="4" id="printInnertable">
+                            <!--Print Inner Table-->
+
+                                <script>
+                                    var metadatainner = [
+                                        //{ column-name / search (true/false) / datatype (text/photo/amount) /mappingproperty}
+                                        {name: 'name', search: true, datatype: 'text', property: 'category_id.name'},
+
+                                    ];
+                                    tableForInnerForm("printInnertable","tablePrintInnerCategory" , metadatainner ,false);
+                                </script>
+
+
+
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-dismiss="modal"><i class="fa fa-window-close" ></i>Close</button>
+                <button type="button" class="btn btn-outline-primary" onclick="btnPrintRowMc()"><i class="fa fa-print"></i>Print</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="overlay"></div>
+
+<!-- Settings Modal-->
+<div class="modal fade" id="settingsModal" tabindex="-1" role="dialog"
+     aria-labelledby="settingsModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content" id="modalContent">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle"><i
+                        class="fas fa-cog"></i> Settings</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <form id="changePasswordForm" onsubmit="return false">
+                    <div class="form-row">
+                        <!-- Username -->
+                        <div class="form-group col-md-12">
+                            <label for="txtUsernameView" class="text-blue">
+                                <b>Username</b>
+                            </label>
+                            <div readonly class="form-control-plaintext"
+                                 id="txtUsernameView"></div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <!-- Current Password -->
+                        <div class="form-group col-md-12">
+                            <label for="txtCurrentPassword"
+                                   class="text-blue"><b>Current Password</b> <i
+                                    class="fas fa-question-circle text-primary ml-1"
+                                    data-toggle="tooltip" data-placement="right"
+                                    title=""></i></label>
+                            <input type="password"
+                                   class="form-control form-control-sm changePasswordFields"
+                                   id="txtCurrentPassword"
+                                   onkeyup="textFieldBinder(txtCurrentPassword, '^[0-9]{5,}$', 'changePassword', 'currentPassword', 'oldChangePassword')">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <!-- New Password -->
+                        <div class="form-group col-md-12">
+                            <label for="txtNewPassword" class="text-blue"><b>New
+                                Password</b><i
+                                    class="fas fa-question-circle text-primary ml-1"
+                                    data-toggle="tooltip" data-placement="right"
+                                    title=""></i></label>
+                            <input type="password"
+                                   class="form-control form-control-sm changePasswordFields"
+                                   id="txtNewPassword"
+                                   onkeyup="passwordFieldBinder(txtNewPassword, txtConfirmPassword, '^[0-9]{5,}$', 'changePassword', '', 'oldChangePassword')">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <!-- Confirm Password -->
+                        <div class="form-group col-md-12">
+                            <label for="txtConfirmPassword"
+                                   class="text-blue"><b>Confirm
+                                Password</b><i
+                                    class="fas fa-question-circle text-primary ml-1"
+                                    data-toggle="tooltip" data-placement="right"
+                                    title=""></i></label>
+                            <input type="password"
+                                   class="form-control form-control-sm changePasswordFields"
+                                   id="txtConfirmPassword"
+                                   onkeyup="passwordFieldBinder(txtNewPassword, txtConfirmPassword, '^[0-9]{5,}$', 'changePassword', 'newPassword', 'oldChangePassword')">
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="brnClosechnagepasswordmodle" class="btn btn-secondary" data-dismiss="modal">
+                    Close
+                </button>
+                <button type="button" class="btn btn-primary"
+                        onclick="btnSaveChangePasswordMC()">Save changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

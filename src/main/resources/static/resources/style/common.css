@@ -1,0 +1,162 @@
+/* Validation Colors for Input Controls */
+.rowbcolor{
+    margin-top: 5px;
+    border-bottom: 2px solid rgba(0, 119, 255, 0.17);
+}
+
+.cbody{
+    overflow: hidden;
+    transition: height 1s, width 1s, padding 1s, visibility 1s, opacity 0.5s ease-out;
+}
+
+.formcontent{
+    border: 2px solid #0b2e13;
+    border-radius: 10px;
+    background-image: linear-gradient(rgb(255, 255, 255), rgba(0, 119, 255, 0.17));
+}
+.cardhead{
+    margin-top: 10px;
+
+   background-image: linear-gradient(-80deg,rgb(255, 196, 0),rgb(255, 51, 133), #cc1f21, rgba(227, 183, 25, 0.88),rgb(255, 196, 0));
+}
+.cardstyle{
+    border: 2px solid rgba(255, 255, 255, 0.88);
+    border-radius: 20px;
+    background-image: url(../image/background.jpg) ;
+    background-repeat: round;
+    background-size:1500px 1100px;
+        /*linear-gradient(rgba(157, 87, 119, 0.98), rgb(255, 255, 255)*/
+}
+
+
+.tblbtnprint{
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.88);
+    color: #ffffff;
+    background-image: linear-gradient(-50deg ,rgb(255, 196, 0), rgb(126, 41, 150));
+}
+
+.tblbtngenerate{
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.88);
+    color: #ffffff;
+    background-image: linear-gradient(-50deg ,greenyellow,darkgreen  );
+
+}
+
+.tblbtnclear{
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.88);
+    color: #ffffff;
+    background-image: linear-gradient(-50deg ,blueviolet,whitesmoke);
+
+}
+
+
+body::-webkit-scrollbar{
+    border-radius: 10px;
+    background-image: linear-gradient(rgb(102, 102, 102), rgb(204, 204, 204));
+}
+body::-webkit-scrollbar-thumb {
+    background-color: rgb(89, 89, 89);    /* color of the scroll thumb */
+    border-radius: 20px;       /* roundness of the scroll thumb */
+    border: 2px solid rgb(230, 230, 230);  /* creates padding around scroll thumb */
+}
+
+
+
+.invalid .form-control{
+    background-color: pink;
+}
+.valid .form-control{
+    background-color: lightgreen;
+}
+.updated .form-control{
+    background-color: khaki;
+}
+
+
+.file-box{
+    height: 87px;
+    margin-bottom: 7px;
+    border:1px solid #ccc;
+    padding: 5px;
+    position: relative;
+}
+
+.file-box>img{
+    position: absolute;
+    height: 75px;
+    top: 5px;
+    left: 5px;
+}
+
+.file-box>ul{
+    position: absolute;
+    top: 5px;
+    left: 87px;
+    right: 5px;
+    padding: 0px;
+    list-style: none;
+    color: #555;
+    text-align: right;
+}
+
+
+/* Profile Image */
+
+.bntVisibity{
+    cursor: not-allowed;
+}
+
+
+.profileImage {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+}
+
+.innercard-header{
+
+    /*background-image:url(../image/cardheader.jpg) ;*/
+    background-image: linear-gradient(-50deg,rgb(255, 196, 0),rgb(255, 51, 133));
+
+
+}
+
+.box{
+
+    margin-top: 5px;
+    padding: 5px;
+    border: 1px solid black;
+    border-radius: 15px;
+}
+
+.h4{
+    text-align: center;
+    margin-top: -25px;
+    background-color: white;
+    width: 100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.navbar{
+  height: 70px;
+    border-radius: 15px;
+    background-image: linear-gradient(-90deg,#d38312,#a83279);
+
+}
+.modal-body{
+
+    background: linear-gradient(-50deg,rgb(255, 196, 0),rgb(255, 51, 133),#d38312,#a83279)
+}
+
+/* Profile Image Dropdown */
+
+#err{
+    display: none;
+}
+
+
